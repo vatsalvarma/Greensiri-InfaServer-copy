@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Greensiri</title>
+	<link rel="icon" type="image/png"
+          href="https://raw.githubusercontent.com/vatsalvarma/TarniFarms/refs/heads/main/Greensiri%20Logo%20Fevicon%20Green.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-green: #1f1f1f;
+            --light-grey: #f8f8fb;
+            --text-grey: #666666;
+            --border-grey: #e0e0e0;
+            --purple: #8b5cf6;
+            --purple-light: #f3ebfc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background:  url('https://raw.githubusercontent.com/vatsalvarma/Greensiri-Contact/refs/heads/main/contactus%20hero%20image.jpg%20(1).jpeg') no-repeat center center/cover;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 55px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .logo-container img {
+            height: 50px;   /* control size */
+            width: auto;
+            display: block;
+        }
+
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+            color: #ddd;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            color: #2eb774;
+
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+
+            color: #fff;
+            font-size: 22px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Hero Content */
+        .hero-content {
+            text-align: center;
+            position: relative;
+            width: 100%;
+        }
+
+        button {
+    border: none;
+    outline: none;
+    background: none;
+}
+
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-right: -100px;
+        }
+
+        .hero-content h1 b {
+            font-weight: 600;
+        }
+
+        /* Right Side Social Bar */
+        .social-bar {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            z-index: 5;
+        }
+
+        .social-bar .vertical-text {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .social-bar i {
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .social-bar i:hover { color: #ccc; }
+
+
+
+
+        /* --- CONTACT SECTION --- */
+        .contact-section {
+
+            display: flex;
+            padding: 80px 10%;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 5% 80px 2%; /* top right bottom left */
+            height: 100vh;
+        }
+
+        .contact-info {
+            flex: 1;
+            position: relative;
+        }
+
+        .info-heading {
+            color: var(--primary-green);
+        }
+
+        /* TOP LEFT IMAGE IN CONTACT SECTION */
+        .contact-img-top-left {
+    width: 270px;
+    height: 250px;
+    margin-bottom: 25px;
+    margin-left: 140px;
+
+    animation: floatImage 3s ease-in-out infinite alternate;
+}
+
+.contact-info::after {
+    content: "";
+    position: absolute;
+
+    /* 👇 adjust position under image */
+    top: 280px;
+    left: 190px;
+
+    width: 160px;
+    height: 30px;
+
+    background: rgba(0,0,0,0.4);
+    border-radius: 50%;
+    filter: blur(6px);
+
+    animation: shadowPulse 3s ease-in-out infinite alternate;
+    z-index: 0;
+}
+
+/* Smooth floating up-down */
+@keyframes floatImage {
+    0%   { transform: translateY(0px); }
+    100% { transform: translateY(-20px); }
+}
+
+@keyframes shadowPulse {
+    0%   { transform: scale(1.1); opacity: 0.25; }
+    100% { transform: scale(0.8); opacity: 0.1; }
+}
+
+
+
+        .info-desc {
+            color: var(--primary-green);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 90%;
+        }
+
+        .contact-title {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #111;
+            margin-top: 40px;
+
+            margin-left: 160px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(220px, 1fr));
+            gap: 24px 30px;
+            align-items: start;
+
+            margin-top: 20px;
+
+            margin-left: 100px;
+        }
+
+        .info-block h4 {
+            font-size: 13px;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .info-block p {
+            font-size: 13px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .social-links {
+            display: grid;
+            grid-template-columns: repeat(3, 32px);
+            gap: 10px;
+            margin-top: 5px;
+            justify-content: start;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--primary-green);
+            border-radius: 50%;
+            color: var(--primary-green);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        /* Form Area */
+        .contact-form-container {
+            flex: 1;
+            background-color: var(--light-grey);
+            padding: 50px;
+            border-radius: 12px;
+        }
+
+        .contact-form-container h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        .contact-form-container p {
+            font-size: 13px;
+            color: var(--text-grey);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px 0;
+            border: none;
+            border-bottom: 1px solid var(--border-grey);
+            background: transparent;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group textarea {
+            resize: none;
+            height: 40px;
+        }
+
+        .form-group input::placeholder, .form-group textarea::placeholder {
+            color: #999;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-bottom: 1px solid var(--primary-green);
+        }
+
+        .submit-btn {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #000;
+        }
+
+        /* --- MAP SECTION --- */
+        .map-section {
+            width: 100%;
+            height: 100vh;
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- FAQ SECTION --- */
+        .faq-section {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            padding: 80px 10%;
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .faq-left {
+            flex: 0.4;
+        }
+
+        .faq-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--purple);
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .faq-title i { font-size: 14px; }
+
+        .faq-left h2 {
+            font-size: 38px;
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 40px;
+            color: #111;
+        }
+
+        .faq-card {
+            background: linear-gradient(135deg, #f2effa, #e9e4f5);
+            padding: 40px 30px;
+            border-radius: 12px;
+        }
+
+        .faq-card h4 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .faq-card p {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .faq-btn {
+            background-color: var(--purple);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .faq-btn:hover { background-color: #7b4df0; }
+
+        .faq-right {
+            flex: 0.6;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-item {
+            background-color: var(--light-grey);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #222;
+        }
+
+        .arrow-box {
+            width: 28px;
+            height: 28px;
+            background-color: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--purple);
+            font-size: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .arrow-box {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 25px;
+            font-size: 13px;
+            color: var(--text-grey);
+            line-height: 1.6;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 25px 25px 25px;
+        }
+
+                /* --- Footer --- */
+        footer {
+            background-color: #0b0b0b;
+            color: white;
+            padding: 60px 8%;
+            min-height: 30vh;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-bottom: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 180px;
+            padding: 15px 40px;
+            border-right: 2px solid #fff;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-col:first-child {
+            padding-left: 0;
+            flex: 1.5;
+        }
+
+        .footer-col:nth-child(1),
+        .footer-col:nth-child(2) {
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .footer-col:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .footer-bold {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .footer-text {
+            font-size: 11px;
+            line-height: 1.6;
+            margin-top: 10px;
+            white-space: nowrap;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+
+        .footer-contact-item i {
+            width: 25px;
+            height: 25px;
+            border: 1px solid #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .footer-logo {
+            width: 150px;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-tagline {
+            font-size: 9px;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .footer-subscribe h5,
+        .footer-social h5 {
+            font-size: 11px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .footer-social h5 {
+            font-size: 13px;
+        }
+
+        .subscribe-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .subscribe-form input {
+            background: transparent;
+            border: 1px solid #fff;
+            padding: 8px 12px;
+            color: white;
+            font-size: 11px;
+            border-radius: 4px;
+        }
+
+        .subscribe-form button {
+            background: transparent;
+            border: 1px solid #fff;
+            padding: 6px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .subscribe-form button:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .subscribe-note {
+            font-size: 8px;
+            color: #fff;
+            margin-top: 5px;
+            white-space: nowrap;
+        }
+
+        .footer-social-icons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-social-icons a {
+            width: 36px;
+            height: 36px;
+            box-shadow: 0 0 0 1.5px #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer-social-icons a:hover {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 0 0 1.5px #fff;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            color: #fff;
+        }
+
+        .highlight {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        /* Responsive styling */
+        @media (max-width: 1024px) {
+            .contact-section, .faq-section {
+                flex-direction: column;
+            }
+            .hero-content h1 {
+                margin-right: 0;
+            }
+            .footer-grid {
+                flex-direction: column;
+            }
+            .footer-col {
+                border-right: none;
+                border-bottom: 1px solid #333;
+                padding-bottom: 20px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* simple mobile hide for now, could add hamburger */
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-title {
+        margin-left: 0;          /* remove big shift */
+        text-align: center;      /* center align */
+        width: 100%;
+        display: block;
+    }
+
+    .contact-info::after {
+        display: none;   /* ❌ removes shadow */
+    }
+
+
+    .info-grid {
+        margin-left: 0;                 /* remove shift */
+        grid-template-columns: 1fr;     /* already 1 column */
+        justify-items: center;          /* center grid items */
+        text-align: center;             /* center text */
+    }
+
+    .info-block {
+        align-items: center;
+        text-align: center;
+    }
+
+    .info-block p {
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;        /* center icons */
+    }
+
+            footer {
+                 height: auto;
+                margin-top: 60px;
+                padding: 40px 28px 22px;
+            }
+            .footer-grid {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+                padding-bottom: 60px;
+            }
+            .footer-col {
+                width: 100%;
+                max-width: 380px;
+                border-right: none;
+                border-bottom: none;
+                padding: 0;
+                align-items: center;
+                text-align: center;
+            }
+            .footer-col:first-child {
+                display: flex;
+                margin-bottom: 2px;
+            }
+
+            .footer-bottom {
+        margin-top: 80px;         /* reduce space above copyright */
+        padding-top: 10px;
+    }
+
+            .footer-col:nth-child(1),
+            .footer-col:nth-child(2) {
+                align-items: center;
+                text-align: center;
+            }
+            .footer-bold {
+                font-size: 12px;
+                letter-spacing: 0.04em;
+            }
+            .footer-text {
+                margin-top: 8px;
+                font-size: 10px;
+                line-height: 1.75;
+                white-space: normal;
+            }
+            .footer-contact-item {
+                justify-content: center;
+                margin-bottom: 8px;
+            }
+            .subscribe-form {
+                width: 100%;
+                max-width: 190px;
+                margin: 0 auto;
+            }
+            .footer-subscribe h5,
+            .footer-social h5 {
+                margin-bottom: 12px;
+            }
+            .subscribe-note {
+                white-space: normal;
+                text-align: center;
+                max-width: 240px;
+                margin-top: 8px;
+            }
+            .footer-social-icons {
+                gap: 10px;
+            }
+            .footer-bottom {
+                margin-top: 0;
+                padding-top: 0;
+                border-top: none;
+                font-size: 10px;
+                line-height: 1.5;
+            }
+        }
+
+            /* ================= SOCIAL FLOATING ================= */
+
+        /* ===============================================================
+           ENHANCED SOCIAL FLOATING SIDEBAR WITH INTERACTIVE SECTIONS
+           ============================================================ */
+
+        /*
+         * MAIN CONTAINER
+         * - Fixed position on right side
+         * - Stays above content but below nav (z-index: 999)
+         * - Stops before footer area
+         */
+        .social-floating {
+            position: fixed;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 99;
+            /* CUSTOMIZE: Adjust top position if needed */
+            /* CUSTOMIZE: Change right: 0 to add spacing from edge */
+        }
+
+        /*
+         * PNG BACKGROUND IMAGE CONTAINER
+         * - Contains the full vertical social icons PNG
+         * - Height and width can be adjusted based on your PNG dimensions
+         */
+        .social-bg-image {
+            position: relative;
+            width: 50px;  /* CUSTOMIZE: Adjust based on PNG width */
+            height: 450px; /* CUSTOMIZE: Adjust based on PNG height */
+            background-image: url("https://raw.githubusercontent.com/vatsalvarma/Greensiri-Backend/refs/heads/main/Side-line-contact2.png%20(1).png");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            /* CUSTOMIZE: Change PNG URL above to your image */
+        }
+
+        /*
+         * INDIVIDUAL CLICKABLE SECTIONS
+         * - Each section is a clickable overlay on part of the PNG
+         * - Positioned absolutely within the container
+         * - Invisible by default (transparent)
+         */
+        .social-section {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            /* CUSTOMIZE: Add background color to see section boundaries during setup */
+            /* background: rgba(255, 0, 0, 0.2); */
+        }
+
+        /* Hover effect - slight scale */
+        .social-section:hover {
+            transform: scale(1.05);
+        }
+
+        /*
+         * HOVER TEXT LABEL
+         * - Hidden by default (opacity 0, translateX)
+         * - Slides in from left on hover
+         * - Positioned to the left of the icon
+         */
+        .social-label {
+            position: absolute;
+            right: 60px; /* CUSTOMIZE: Adjust distance from icon */
+            top: 50%;
+            transform: translateY(-50%) translateX(20px);
+
+            color: white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            /* CUSTOMIZE: Change colors, padding, font size */
+        }
+
+        /* Arrow pointing to icon */
+        .social-label::after {
+            content: "";
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-left: 8px solid rgba(0, 0, 0, 0.85);
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            /* CUSTOMIZE: Change arrow color to match label background */
+        }
+
+        /* Show label on hover */
+        .social-section:hover .social-label {
+            opacity: 1;
+            transform: translateY(-50%) translateX(0);
+        }
+
+        /*
+         * SECTION POSITIONS
+         * - Adjust these values based on where each icon is in your PNG
+         * - top: distance from top of container
+         * - height: height of clickable area
+         */
+
+        /* Section 1: "ENQUIRY NOW" text at top */
+        /* Section 1: "ENQUIRY NOW" text at top */
+        .social-enquiry {
+            top: 55%;
+            ;
+            height: 25%;
+            /* CUSTOMIZE: Adjust based on PNG layout */
+        }
+
+        /* Section 2: WhatsApp icon */
+        .social-whatsapp {
+            top: 90%;
+            /* CUSTOMIZE: Starts where enquiry ends */
+            height: 10%;
+            /* CUSTOMIZE: Height of WhatsApp section */
+
+        }
+
+        /* Section 3: Call/Phone icon */
+        .social-call {
+            top: 79%;
+            /* CUSTOMIZE: Starts where WhatsApp ends */
+            height: 10%;
+            /* CUSTOMIZE: Height of call section */
+
+        }
+
+        /* Section 4: Bottom contact icon */
+        .social-contact {
+            top: 190%;
+            /* CUSTOMIZE: Starts where call ends */
+            height: 15%;
+            /* CUSTOMIZE: Height of contact section */
+
+        }
+		*/
+
+        /*
+         * RESPONSIVE ADJUSTMENTS
+         * - Hide or adjust on mobile devices
+         */
+        @media (max-width: 768px) {
+            .social-floating {
+                right: 5px; /* CUSTOMIZE: Adjust mobile positioning */
+                /* Or hide completely: display: none; */
+            }
+
+            .social-bg-image {
+                width: 40px; /* CUSTOMIZE: Smaller on mobile */
+                height: 360px; /* CUSTOMIZE: Proportional height */
+            }
+
+            .social-label {
+                font-size: 11px; /* CUSTOMIZE: Smaller text on mobile */
+                padding: 6px 12px;
+                right: 50px;
+            }
+        }
+
+        /* Hide social bar when footer is in view */
+        body.footer-visible .social-floating {
+            opacity: 1;
+            pointer-events: none;
+        }
+
+        /* ==================== GLOBAL RESPONSIVE ENHANCEMENTS ==================== */
+        /* Phones & small tablets */
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 100vh;
+                background-position: center;
+            }
+            .navbar {
+                padding: 18px 6%;
+            }
+            .nav-links {
+                gap: 12px;
+            }
+            .nav-links li a {
+                font-size: 12px;
+            }
+
+             .hamburger {
+        display: block;
+        z-index: 1001;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 25px;
+        transition: 0.4s ease;
+        z-index: 1000;
+    }
+
+    .nav-links li a {
+        font-size: 16px;
+        color: #fff;
+    }
+
+    /* OPEN STATE */
+    .nav-links.open {
+        right: 0;
+    }
+
+
+            .hero-content h1 {
+                font-size: 36px;
+                margin-right: 0;
+            }
+            .social-bar {
+                right: 12px;
+            }
+
+            .contact-section {
+                flex-direction: column;
+                padding: 48px 6%;
+                height: auto;
+            }
+            .contact-form {
+                margin-top: 32px;
+            }
+            .contact-img-top-left {
+                width: 210px;
+                height: 190px;
+                margin-left: 80px;
+            }
+
+
+            .nav-links.open { display: flex; }
+            .nav-links li a { color: #fff; font-size: 14px; }
+        }
+
+        /* Large desktops / QHD / 4K */
+        @media (min-width: 1920px) {
+            .navbar {
+                padding: 36px 8%;
+            }
+            .hero-content h1 {
+                font-size: 88px;
+            }
+            .contact-section {
+                max-width: 1700px;
+                gap: 120px;
+                padding: 120px 8%;
+            }
+            .contact-img-top-left {
+                width: 340px;
+                height: 320px;
+            }
+
+        }
+
+        @media (min-width: 2560px) {
+            .hero-section {
+                height: 95vh;
+            }
+            .hero-content h1 {
+                font-size: 104px;
+                letter-spacing: 3px;
+            }
+            .contact-section {
+                max-width: 2000px;
+                gap: 160px;
+                padding: 140px 10%;
+            }
+            .contact-img-top-left {
+                width: 380px;
+                height: 360px;
+            }
+            .contact-form input,
+            .contact-form textarea {
+                font-size: 17px;
+            }
+            button[type="submit"] {
+                font-size: 18px;
+            }
+
+              .subscribe-form button {
+        padding: 14px;
+        font-size: 15px;
+    }
+
+       /* LOGO */
+    .footer-logo {
+        width: 200px;
+    }
+
+      /* TEXT SIZES */
+    .footer-bold {
+        font-size: 15px;
+    }
+
+    .footer-text {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .footer-contact-item {
+        font-size: 16px;
+        gap: 15px;
+    }
+
+    /* ICONS */
+    .footer-contact-item i {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+
+             /* SOCIAL ICONS */
+     .footer-social-icons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* 3 per row */
+        gap: 20px;
+        justify-items: center;
+        max-width: 220px; /* controls width so it wraps nicely */
+        margin: 0 auto;
+    }
+
+    .footer-social-icons a {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+        }
+
+
+        /* ================= CHATBOT WIDGET ================= */
+.chatbot-wrapper {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: none;
+    z-index: 120;
+}
+
+.chatbot-wrapper.open {
+    display: flex;
+}
+
+.chatbot-window {
+    width: 320px;
+    height: 420px;
+    background: #0f1c18;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    color: #e6f4ec;
+    overflow: hidden;
+    resize: both;
+    min-width: 240px;
+    min-height: 280px;
+}
+
+.chatbot-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: linear-gradient(120deg, #1c3b2f, #164331);
+    cursor: move;
+    user-select: none;
+}
+
+.chatbot-title {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.chatbot-title i {
+    color: #7cf2b0;
+}
+
+.chatbot-close {
+    background: transparent;
+    border: none;
+    color: #e6f4ec;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.chatbot-body {
+    flex: 1;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: auto;
+    background: linear-gradient(180deg, rgba(14, 31, 25, 0.95), rgba(10, 20, 17, 0.96));
+}
+
+.chat-message {
+    max-width: 85%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    line-height: 1.4;
+    font-size: 13px;
+}
+
+.chat-message.bot {
+    background: rgba(124, 242, 176, 0.12);
+    border: 1px solid rgba(124, 242, 176, 0.3);
+    align-self: flex-start;
+}
+
+.chat-message.user {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    align-self: flex-end;
+}
+
+.chatbot-footer {
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    background: rgba(12, 24, 20, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chatbot-input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e6f4ec;
+    outline: none;
+}
+
+.chatbot-send {
+    padding: 0 14px;
+    border: none;
+    border-radius: 10px;
+    background: #7cf2b0;
+    color: #0f1c18;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+		/* BOT TYPING LOADER */
+.chat-message.loading {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.chat-message.loading span {
+    width: 6px;
+    height: 6px;
+    background: #7cf2b0;
+    border-radius: 50%;
+    display: inline-block;
+    animation: blink 1.4s infinite;
+}
+
+.chat-message.loading span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.chat-message.loading span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes blink {
+    0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+    40% { opacity: 1; transform: scale(1); }
+}
+
+/* ================= MOBILE RESPONSIVE STYLES ================= */
+@media (max-width: 768px) {
+    .chatbot-window {
+        width: 90vw;
+        height: 60vh;
+    }
+}
+
+        @media (min-width: 2560px) {
+    body {
+        zoom: 1.4;
+        height: 100vh;
+    }
+}
+
+           /* ── 2560px (QHD / 4K) ── */
+        @media (min-width: 2560px) {
+
+            /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 85px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .logo-container img {
+            height: 50px;   /* control size */
+            width: auto;
+            display: block;
+        }
+
+
+        .nav-links {
+            display: flex;
+            gap: 53px;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            font-size: 18px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            color: #ddd;
+
+        }
+
+        }
+
+
+
+    </style>
+</head>
+<body>
+
+<div class="social-floating">
+    <div class="social-bg-image">
+
+        <!--
+        ══════════════════════════════════════════════════════
+        SECTION 1: ENQUIRY NOW
+        ══════════════════════════════════════════════════════
+        CUSTOMIZE:
+        - Change href to your enquiry page URL
+        - Adjust top/height values to match PNG layout
+        - Modify label text
+        -->
+        <a href="https://vatsalvarma.github.io/Greensiri-Contact/"
+           class="social-section social-enquiry"
+           target="_blank">
+            <div class="social-label">ENQUIRY NOW</div>
+        </a>
+
+        <!--
+        ══════════════════════════════════════════════════════
+        SECTION 2: CALL
+        ══════════════════════════════════════════════════════
+        CUSTOMIZE:
+        - Change phone number in href (9119925552)
+        - This opens phone dialer on mobile/desktop
+        - Adjust position to match call icon in PNG
+        -->
+        <a href="tel:+919511125552"
+           class="social-section social-call">
+            <div class="social-label">CALL NOW</div>
+        </a>
+
+        <!--
+       ══════════════════════════════════════════════════════
+       SECTION 3: WHATSAPP
+       ══════════════════════════════════════════════════════
+       CUSTOMIZE:
+       - Change phone number in href (919999999999)
+       - Modify pre-filled message after &text=
+       - Adjust position to match WhatsApp icon in PNG
+       -->
+        <a href="https://wa.me/919511125552?text=Hello%20Greensiri,%20I'm%20interested%20in%20your%20properties"
+           class="social-section social-whatsapp"
+           target="_blank">
+            <div class="social-label">WHATSAPP</div>
+        </a>
+
+        <a href="#"
+           class="social-section social-contact"
+           id="chatbotToggle"
+           role="button">
+            <div class="social-label">CHAT-BOT</div>
+        </a>
+    </div>
+</div>
+
+<!-- Chatbot widget -->
+<div class="chatbot-wrapper" id="chatbotWrapper">
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header" id="chatbotDragHandle">
+            <div class="chatbot-title">
+                <i class="fa-solid fa-robot"></i>
+                <span>Green Siri</span>
+            </div>
+            <button class="chatbot-close" id="chatbotClose" aria-label="Close chatbot">&times;</button>
+        </div>
+        <div class="chatbot-body" id="chatbotMessages">
+            <div class="chat-message bot">Hi, I'm Green Siri. Ask me anything about the project.</div>
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Type a message..."
+                   autocomplete="off">
+            <button class="chatbot-send" id="chatbotSend">Send</button>
+        </div>
+    </div>
+</div>
+
+<section class="hero-section">
+    <nav class="navbar">
+        <div class="logo-container">
+            <a href="https://www.greensiri.in/">
+                <img src="https://raw.githubusercontent.com/vatsalvarma/Client-Project-/refs/heads/main/Asset%2011X.png" alt="Greensiri Logo">
+            </a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="farms.html">FARMS</a></li>
+            <li><a href="residentials.html">RESIDENTIALS</a></li>
+            <li><a href="villa.html">VILLAS</a></li>
+            <li><a href="shotatsite.html">SHOT AT SITE</a></li>
+            <li><a href="company.html">COMPANY</a></li>
+            <li><a href="blogs.html">BLOGS</a></li>
+            <li><a href="#" class="active">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero-content">
+        <h1> <b></b></h1>
+    </div>
+
+
+</section>
+
+<section class="contact-section">
+    <div class="contact-info">
+
+        <img
+                src="https://i.ibb.co/HTvXtyPR/about-us.png"
+                class="contact-img-top-left"
+                alt="Decoration"
+        >
+        <h3 class="contact-title">LAND TO LEGACY</h3>
+
+        <div class="info-grid">
+            <div class="info-block">
+                <h4>CALL CENTER</h4>
+                <p>+91 95111 25552</p>
+            </div>
+            <div class="info-block">
+                <h4>E-MAIL</h4>
+                <p>info@greensiri.in</p>
+            </div>
+            <div class="info-block">
+                <h4>OUR LOCATION</h4>
+                <p>204/1, 3rd Floor, OMKARA Building,<br>Yelahanka, Bengaluru, Karnataka 560064</p>
+            </div>
+            <div class="info-block">
+                <h4>SOCIAL MEDIA LINKS</h4>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/greensiriproperties"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/greensiri_properties"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@Greensiri"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://in.pinterest.com/greensiriproperties"><i class="fa-brands fa-pinterest-p"></i></a>
+                    <a href="https://www.linkedin.com/company/greensiri-infra-llp/posts/?feedView=all"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/919511125552?text="><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-form-container">
+        <h3>Get in Touch</h3>
+        <p>Define your goals and identify areas where AI can add value to your business</p>
+        <form action="#" method="POST">
+            <div class="form-group">
+                <input type="text" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+                <input type="text" placeholder="Subject">
+            </div>
+            <div class="form-group">
+                <textarea placeholder="Message" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send a message <i class="fa-solid fa-paper-plane" style="font-size:11px;"></i></button>
+        </form>
+    </div>
+</section>
+
+<section class="map-section">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7267.165170605513!2d77.59520106214474!3d13.098359637352496!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae19826c4a930d%3A0xecd6f516635e7329!2sGreensiri%20Infra%20LLP!5e1!3m2!1sen!2sin!4v1774430951290!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+
+<section class="faq-section">
+    <div class="faq-left">
+        <div class="faq-title">
+            <i class="fa-regular fa-circle-question"></i> Frequently Asked Questions
+        </div>
+        <h2>Frequently asked<br>questions</h2>
+
+        <div class="faq-card">
+            <h4>Still have a questions?</h4>
+            <p>Can't find the answer to your question? Send us an email and we'll get back to you as soon as possible!</p>
+            <button class="faq-btn">Send email</button>
+        </div>
+    </div>
+
+    <div class="faq-right">
+        <div class="faq-item active">
+            <div class="faq-question">
+                What is finance analytics and how can it help my business?
+                <div class="arrow-box"><i class="fa-solid fa-chevron-down"></i></div>
+            </div>
+            <div class="faq-answer">
+                Finance analytics helps you understand your financial data better, so you can make smarter decisions, spot trends, and improve your business strategy.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                How do I start using your finance analytics platform?
+                <div class="arrow-box"><i class="fa-solid fa-chevron-down"></i></div>
+            </div>
+            <div class="faq-answer">
+                Getting started is easy! Create an account, connect your data sources securely, and our platform will auto-generate your initial dashboard within minutes.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                How do I start using your finance analytics platform?
+                <div class="arrow-box"><i class="fa-solid fa-chevron-down"></i></div>
+            </div>
+            <div class="faq-answer">
+                We offer comprehensive onboarding sessions, documentation, and dedicated customer success managers.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                How do I start using your finance analytics platform?
+                <div class="arrow-box"><i class="fa-solid fa-chevron-down"></i></div>
+            </div>
+            <div class="faq-answer">
+                Please reach out to our team to schedule a demo and get all your specific questions answered.
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- --- Footer --- -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <span class="footer-bold">GREENSIRI INFRA LLP</span>
+            <p class="footer-text">
+                130/2, 3RD FLOOR, OMKARA BUILDING,<br>
+                INTERNATIONAL AIRPORT ROAD, NEHRU NAGAR,<br>
+                YELAHANKA, BENGALURU - 64
+            </p>
+        </div>
+
+        <div class="footer-col">
+            <a href="tel:+919511125552" class="footer-contact-item" style="color: white; text-decoration: none;">
+                <i class="fa-solid fa-phone"></i>
+                +91 95111 25552
+            </a>
+            <a href="mailto:contact@greensiri.in" class="footer-contact-item"
+               style="color: white; text-decoration: none;">
+                <i class="fa-regular fa-envelope"></i>
+                contact@greensiri.in
+            </a>
+        </div>
+
+        <div class="footer-col">
+            <div>
+                <img src="https://raw.githubusercontent.com/vatsalvarma/Client-Project-/refs/heads/main/Asset%2011X.png"
+                     class="footer-logo">
+            </div>
+            <p class="footer-tagline"></p>
+        </div>
+
+        <div class="footer-col footer-subscribe">
+            <h5>DO YOU HAVE ANY QUERY?</h5>
+            <form class="subscribe-form">
+                <input type="email" placeholder="example@email.com" required
+                       oninvalid="this.setCustomValidity('please enter valid email address')"
+                       oninput="this.setCustomValidity('')">
+                <button type="submit">SUBSCRIBE</button>
+            </form>
+            <div class="subscribe-note">
+                PLEASE FEEL FREE TO SHARE ANY QUERIES YOU HAVE
+            </div>
+        </div>
+
+        <div class="footer-col footer-social">
+            <h5>SOCIAL MEDIA LINKS</h5>
+            <div class="footer-social-icons">
+                <a href="https://www.facebook.com/greensiriproperties" target="_blank"><i
+                        class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/greensiri_properties" target="_blank"><i
+                        class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@Greensiri" target="_blank"><i
+                        class="fa-brands fa-youtube"></i></a>
+                <a href="https://in.pinterest.com/greensiriproperties" target="_blank"><i
+                        class="fa-brands fa-pinterest-p"></i></a>
+                <a href="https://www.linkedin.com/company/greensiri-infra-llp/posts/?feedView=all"
+                   target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://wa.me/919511125552?text=" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            &copy; Copyright 2026
+            <span class="highlight">GREENSIRI PROPERTIES</span>.
+            All Rights Reserved |
+            Website Design by
+            <a href="https://prizmabrixx.com/" target="_blank" rel="noopener noreferrer" class="highlight">PRIZMABRIXX</a>
+        </p>
+    </div>
+</footer>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const questionElement = item.querySelector('.faq-question');
+            questionElement.addEventListener('click', () => {
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+            });
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => navLinks.classList.remove('open'));
+            });
+        }
+    });
+
+    // =====================================================================
+// CHATBOT WIDGET
+// =====================================================================
+const chatbotWrapper = document.getElementById('chatbotWrapper');
+const chatbotToggle = document.getElementById('chatbotToggle');
+const chatbotClose = document.getElementById('chatbotClose');
+const chatbotInput = document.getElementById('chatbotInput');
+const chatbotSend = document.getElementById('chatbotSend');
+const chatbotMessages = document.getElementById('chatbotMessages');
+const chatbotWindow = document.getElementById('chatbotWindow');
+const chatbotDragHandle = document.getElementById('chatbotDragHandle');
+
+function openChatbot() {
+    chatbotWrapper.classList.add('open');
+    chatbotInput.focus();
+}
+
+function closeChatbot() {
+    chatbotWrapper.classList.remove('open');
+}
+
+function addMessage(text, type) {
+    const bubble = document.createElement('div');
+    bubble.className = `chat-message ${type}`;
+    bubble.textContent = text;
+    chatbotMessages.appendChild(bubble);
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+function sendMessage() {
+    const text = chatbotInput.value.trim();
+    if (!text) return;
+
+    addMessage(text, 'user');
+    chatbotInput.value = '';
+
+    // 👉 ADD LOADER
+    const loader = addLoading();
+
+    fetch("https://greensiri-dockerized-backend.onrender.com/api/chat?message=Hello", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: text })
+    })
+    .then(res => res.json())
+    .then(data => {
+        loader.remove(); // ❌ remove loader
+        addMessage(data.reply, 'bot'); // ✅ show real reply
+    })
+    .catch(() => {
+        loader.remove();
+        addMessage("Server not responding", "bot");
+    });
+}
+
+// Event Listeners for Chat Functionality
+chatbotToggle?.addEventListener('click', (e) => {
+    e.preventDefault();
+    openChatbot();
+});
+
+chatbotClose?.addEventListener('click', closeChatbot);
+chatbotSend?.addEventListener('click', sendMessage);
+chatbotInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') sendMessage();
+});
+
+// Drag to reposition logic
+let isDragging = false;
+let startX = 0;
+let startY = 0;
+let startRight = 0;
+let startBottom = 0;
+
+function handleDragStart(e) {
+    isDragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    const rect = chatbotWrapper.getBoundingClientRect();
+    startRight = window.innerWidth - rect.right;
+    startBottom = window.innerHeight - rect.bottom;
+    document.addEventListener('pointermove', handleDragMove);
+    document.addEventListener('pointerup', handleDragEnd);
+}
+
+function handleDragMove(e) {
+    if (!isDragging) return;
+    const deltaX = e.clientX - startX;
+    const deltaY = e.clientY - startY;
+    chatbotWrapper.style.right = `${Math.max(0, startRight - deltaX)}px`;
+    chatbotWrapper.style.bottom = `${Math.max(0, startBottom - deltaY)}px`;
+}
+
+function handleDragEnd() {
+    isDragging = false;
+    document.removeEventListener('pointermove', handleDragMove);
+    document.removeEventListener('pointerup', handleDragEnd);
+}
+
+function addLoading() {
+    const loader = document.createElement('div');
+    loader.className = 'chat-message bot loading';
+    loader.innerHTML = '<span></span><span></span><span></span>';
+    chatbotMessages.appendChild(loader);
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    return loader;
+}
+
+chatbotDragHandle?.addEventListener('pointerdown', handleDragStart);
+</script>
+
+<script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script><script id="zsiqscript" src="https://salesiq.zohopublic.in/widget?wc=siq2cf316b796c01f806afb960ff0fdef256e8343314eb5670d08d20b06819619e2" defer></script>
+	
+</body>
+</html>

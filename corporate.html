@@ -1,0 +1,813 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #0f0f0f;
+            overflow-x: hidden;
+        }
+
+        /* 🔥 WORD 'GALLERY' FIXED DEAD CENTER */
+        .gallery-section {
+            position: relative;
+            min-height: 120vh;
+        }
+
+        .gallery-title {
+            position: fixed;
+            transition: opacity 0.3s ease;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 10vw;
+            font-weight: 700;
+            letter-spacing: 12px;
+            color: white;
+            z-index: 999;
+            pointer-events: none;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        /* 🔥 NEW WRAPPER FOR 3D SCROLLING */
+        .perspective-container {
+            perspective: 2000px;
+            width: 100%;
+            min-height: 100vh;
+            padding: 50px 0;
+        }
+
+        /* 4-COLUMN GRID (Top to Bottom) */
+        .grid {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 200px;
+            gap: 15px;
+            padding: 20px;
+            grid-auto-flow: dense;
+        }
+
+        /* IMAGE BOXES */
+        .img-box {
+            overflow: hidden;
+            border-radius: 16px;
+            transform-style: preserve-3d;
+            transition: transform .2s ease-out, box-shadow .3s ease;
+            cursor: pointer;
+            z-index: 1;
+            background: #222;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .img-box:hover {
+            z-index: 10;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        /* SIZES */
+        .wide {
+            grid-column: span 2;
+        }
+
+        .tall {
+            grid-row: span 2;
+        }
+
+        .big {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        /* 🔥 POPUP / LIGHTBOX STYLES */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 99999;
+        }
+
+        .popup img {
+            max-width: 85%;
+            max-height: 85vh;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 1);
+            object-fit: contain;
+        }
+
+        .popup.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            font-size: 45px;
+            color: white;
+            cursor: pointer;
+            z-index: 100000;
+        }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 60px;
+            color: white;
+            cursor: pointer;
+            user-select: none;
+            padding: 20px;
+            transition: .2s;
+            z-index: 100000;
+        }
+
+        .arrow:hover {
+            transform: translateY(-50%) scale(1.1);
+            color: #ccc;
+        }
+
+        .left {
+            left: 30px;
+        }
+
+        .right {
+            right: 30px;
+        }
+
+        /* Mobile adjustment */
+        @media (max-width: 800px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: clamp(12px, 1.5vh, 24px) clamp(24px, 4vw, 80px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            gap: clamp(16px, 2.5vw, 48px);
+            list-style: none;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: clamp(10px, 0.85vw, 15px);
+        }
+
+        /* LOGO */
+        .nav-logo img {
+            height: clamp(32px, 3.5vh, 56px);
+            width: auto;
+            object-fit: contain;
+            transition: 0.3s;
+        }
+
+        .nav-logo img:hover {
+            transform: scale(1.05);
+        }
+
+        /* HAMBURGER */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 2px;
+            background: white;
+            display: block;
+            transition: 0.3s;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+
+            nav {
+                padding: 16px 20px;
+            }
+
+            .hamburger {
+                display: flex;
+                z-index: 2001;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+
+                background: rgba(0, 0, 0, 0.35);
+                backdrop-filter: blur(14px);
+
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 30px;
+
+                transform: translateY(-100%);
+                transition: 0.5s ease;
+
+                z-index: 2000;
+            }
+
+            .nav-menu.active {
+                transform: translateY(0);
+            }
+
+            .nav-menu li a {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #0b0b0b;
+            color: white;
+            padding: 60px 8%;
+            min-height: 30vh;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-bottom: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 180px;
+            padding: 15px 40px;
+            border-right: 2px solid #fff;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-col:first-child {
+            padding-left: 0;
+            flex: 1.5;
+        }
+
+        .footer-col:nth-child(1),
+        .footer-col:nth-child(2),
+        .footer-col:nth-child(4),
+        .footer-col:nth-child(5) {
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .footer-col:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        /* TEXT */
+        .footer-bold {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .footer-text {
+            font-size: 11px;
+            line-height: 1.6;
+            margin-top: 10px;
+            white-space: nowrap;
+        }
+
+        /* CONTACT */
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            margin-bottom: 10px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-contact-item i {
+            width: 25px;
+            height: 25px;
+            border: 1px solid #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* LOGO */
+        .footer-logo {
+            width: 150px;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-tagline {
+            font-size: 9px;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* SUBSCRIBE */
+        .footer-subscribe h5,
+        .footer-social h5 {
+            font-size: 11px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .footer-social h5 {
+            font-size: 13px;
+        }
+
+        .subscribe-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .subscribe-form input {
+            background: transparent;
+            border: 1px solid #fff;
+            padding: 8px 12px;
+            color: white;
+            font-size: 11px;
+            border-radius: 4px;
+        }
+
+        .subscribe-form button {
+            background: transparent;
+            border: 1px solid #fff;
+            padding: 6px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .subscribe-form button:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .subscribe-note {
+            font-size: 8px;
+            margin-top: 5px;
+            white-space: nowrap;
+        }
+
+        /* SOCIAL */
+        .footer-social-icons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .footer-social-icons a {
+            width: 36px;
+            height: 36px;
+            box-shadow: 0 0 0 1.5px #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer-social-icons a:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* BOTTOM */
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            color: #fff;
+        }
+
+        .highlight {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+
+            .footer-grid {
+                flex-direction: column;
+            }
+
+            .footer-col {
+                border-right: none;
+                padding: 20px 0;
+                align-items: center !important;
+                text-align: center !important;
+            }
+
+            .footer-text,
+            .subscribe-note {
+                white-space: normal;
+            }
+        }
+
+        @media (min-width: 2560px) {
+            .zoom-wrapper {
+                zoom: 2.0;
+            }
+        }
+
+        @media (min-width: 2560px) {
+            .zoom-wrapperr {
+                zoom: 1.65;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="zoom-wrapperr"> <!-- ADD THIS -->
+        <nav>
+
+            <div class="nav-logo">
+                <a href="https://www.greensiri.in/">
+                    <img
+                        src="https://raw.githubusercontent.com/vatsalvarma/Client-Project-/refs/heads/main/Asset%2011X.png">
+                </a>
+            </div>
+
+            <!-- HAMBURGER -->
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <!-- MENU -->
+            <ul class="nav-menu">
+                <li><a href="index.html" onclick="closeMenu()">HOME</a></li>
+                <li><a href="farms.html" onclick="closeMenu()">FARMS</a></li>
+                <li><a href="residentials.html"
+                        onclick="closeMenu()">RESIDENTIALS</a></li>
+                <li><a href="villa.html"
+                        onclick="closeMenu()">VILLAS</a></li>
+                <li><a href="shotatsite.html">SHOT AT SITE</a></li>
+                <li><a href="company.html">COMPANY</a></li>
+                <li><a href="blogs.html">BLOGS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+
+        </nav>
+    </div>
+
+    <h1 class="gallery-title" id="title">GALLERY</h1>
+    <div class="zoom-wrapper"> <!-- ADD THIS -->
+        <div class="perspective-container">
+            <div class="grid" id="grid"></div>
+        </div>
+
+        <div class="popup" id="popup">
+            <span class="close" id="closeBtn">✕</span>
+            <div class="arrow left" id="prev">&#10094;</div>
+            <img id="popupImg">
+            <div class="arrow right" id="next">&#10095;</div>
+        </div>
+
+
+
+        <footer>
+            <div class="footer-grid">
+
+                <!-- ADDRESS -->
+                <div class="footer-col">
+                    <span class="footer-bold">GREENSIRI INFRA LLP</span>
+                    <p class="footer-text">
+                        130/2, 3RD FLOOR, OMKARA BUILDING,<br>
+                        INTERNATIONAL AIRPORT ROAD, NEHRU NAGAR,<br>
+                        YELAHANKA, BENGALURU - 64
+                    </p>
+                </div>
+
+                <!-- CONTACT -->
+                <div class="footer-col">
+                    <a href="tel:+919511125552" class="footer-contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        +91 95111 25552
+                    </a>
+
+                    <a href="mailto:contact@greensiri.in" class="footer-contact-item">
+                        <i class="fa-regular fa-envelope"></i>
+                        contact@greensiri.in
+                    </a>
+                </div>
+
+                <!-- LOGO -->
+                <div class="footer-col">
+                    <img src="https://raw.githubusercontent.com/vatsalvarma/Client-Project-/refs/heads/main/Asset%2011X.png"
+                        class="footer-logo">
+                    <p class="footer-tagline"></p>
+                </div>
+
+                <!-- SUBSCRIBE -->
+                <div class="footer-col footer-subscribe">
+                    <h5>DO YOU HAVE ANY QUERY?</h5>
+
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="example@email.com" required>
+                        <button type="submit">SUBSCRIBE</button>
+                    </form>
+
+                    <div class="subscribe-note">
+                        PLEASE FEEL FREE TO SHARE ANY QUERIES YOU HAVE
+                    </div>
+                </div>
+
+                <!-- SOCIAL -->
+                <div class="footer-col footer-social">
+                    <h5>SOCIAL MEDIA LINKS</h5>
+
+                    <div class="footer-social-icons">
+                        <a href="https://www.facebook.com/greensiriproperties" target="_blank"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/greensiri_properties" target="_blank"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@Greensiri" target="_blank"><i
+                                class="fa-brands fa-youtube"></i></a>
+                        <a href="https://in.pinterest.com/greensiriproperties" target="_blank"><i
+                                class="fa-brands fa-pinterest-p"></i></a>
+                        <a href="https://www.linkedin.com/company/greensiri-infra-llp/posts/?feedView=all"
+                            target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/919511125552?text=" target="_blank"><i
+                                class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BOTTOM -->
+            <div class="footer-bottom">
+                <p>
+                    &copy; Copyright 2026
+                    <span class="highlight">GREENSIRI PROPERTIES</span>.
+                    All Rights Reserved |
+                    Website Design by
+                    <span class="highlight">PRIZMABRIXX</span>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        /* 🔥 HORIZONTAL IMAGES ONLY */
+        const horizontalImages = [
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/01.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/02.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/03.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/04.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/05.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/06.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/07.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/08.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/09.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/10.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/11.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/12.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/13.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/14.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/15.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/16.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/17.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/18.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/19.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/20.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/21.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/22.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/23.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/24.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/25.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/26.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/27.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/28.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/29.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/30.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/31.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/32.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/33.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/34.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/35.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/36.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/37.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/38.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/39.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/40.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/41.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/42.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/43.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/44.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/45.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/46.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/47.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/48.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/49.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/50.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/51.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/52.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/53.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/54.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/55.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/56.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/57.jpg",
+            "https://raw.githubusercontent.com/KuruvaVamshi/Grensiri-Home-coop-gallery-/refs/heads/main/58.jpg"
+        ];
+
+        const grid = document.getElementById("grid");
+
+        /* 🔥 ONLY HORIZONTAL IMAGES */
+        let mixed = horizontalImages.map(src => ({ src: src, type: "horizontal" }));
+
+        /* 🔥 LIGHTBOX SETUP */
+        const popup = document.getElementById("popup");
+        const popupImg = document.getElementById("popupImg");
+        const closeBtn = document.getElementById("closeBtn");
+        const prev = document.getElementById("prev");
+        const next = document.getElementById("next");
+
+        let currentIndex = 0;
+        let isPopupActive = false;
+
+        /* 🔥 CREATE GRID & CLICK EVENT */
+        mixed.forEach((item, index) => {
+            const box = document.createElement("div");
+            box.classList.add("img-box");
+
+            const pattern = ["wide", "normal", "big", "wide", "normal", "normal"];
+            const size = pattern[index % pattern.length];
+            if (size === "big") box.classList.add("big");
+            else if (size === "wide") box.classList.add("wide");
+
+            const img = document.createElement("img");
+            img.src = item.src;
+            img.loading = "lazy";
+
+            box.appendChild(img);
+            grid.appendChild(box);
+
+            box.addEventListener("click", () => {
+                isPopupActive = true;
+                currentIndex = index;
+                popup.classList.add("active");
+                popupImg.src = mixed[currentIndex].src;
+            });
+        });
+
+        /* 🔥 LIGHTBOX CONTROLS */
+        function closePopup() {
+            popup.classList.remove("active");
+            isPopupActive = false;
+        }
+
+        closeBtn.addEventListener("click", closePopup);
+
+        next.addEventListener("click", () => {
+            currentIndex++;
+            if (currentIndex >= mixed.length) { currentIndex = 0; }
+            popupImg.src = mixed[currentIndex].src;
+        });
+
+        prev.addEventListener("click", () => {
+            currentIndex--;
+            if (currentIndex < 0) { currentIndex = mixed.length - 1; }
+            popupImg.src = mixed[currentIndex].src;
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") { closePopup(); }
+            if (e.key === "ArrowRight") { document.getElementById("next").click(); }
+            if (e.key === "ArrowLeft") { document.getElementById("prev").click(); }
+        });
+
+        popup.addEventListener("click", (e) => {
+            if (e.target !== popupImg && !e.target.classList.contains("arrow") && !e.target.classList.contains("close")) {
+                closePopup();
+            }
+        });
+
+        /* 🔥 3D MOUSE EFFECT */
+        document.addEventListener("mousemove", e => {
+            if (isPopupActive) return;
+
+            const boxes = document.querySelectorAll(".img-box");
+            const x = (e.clientX - window.innerWidth / 2) / window.innerWidth;
+            const y = (e.clientY - window.innerHeight / 2) / window.innerHeight;
+
+            boxes.forEach((box, i) => {
+                const moveX = x * (20 + (i % 3) * 10);
+                const moveY = y * (20 + (i % 3) * 10);
+
+                box.style.transform = `
+                    translateX(${moveX}px)
+                    translateY(${moveY}px)
+                    rotateY(${x * 10}deg)
+                    rotateX(${-y * 10}deg)
+                `;
+            });
+        });
+        function toggleMenu() {
+            document.querySelector(".nav-menu").classList.toggle("active");
+        }
+
+        function closeMenu() {
+            document.querySelector(".nav-menu").classList.remove("active");
+        }
+        /* 🔥 HIDE TITLE NEAR FOOTER */
+        const title = document.getElementById("title");
+        const footer = document.querySelector("footer");
+
+
+        window.addEventListener("scroll", () => {
+            const footerTop = footer.getBoundingClientRect().top;
+            const screenHeight = window.innerHeight;
+
+            if (footerTop < screenHeight) {
+                title.style.opacity = "0";   // hide near footer
+            } else {
+                title.style.opacity = "1";   // show normally
+            }
+        });
+    </script>
+
+<script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script><script id="zsiqscript" src="https://salesiq.zohopublic.in/widget?wc=siq2cf316b796c01f806afb960ff0fdef256e8343314eb5670d08d20b06819619e2" defer></script>
+	
+</body>
+
+</html>
